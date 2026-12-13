@@ -7,8 +7,9 @@ import { Card, CardTitle, Progress } from '@/components/ui/card';
 import { CardSkeletons, EmptyState, PageHeader, ProgressRing, StatCard, ListSkeleton } from '@/components/common';
 import { useAppSelector } from '@/store';
 import { timeAgo } from '@/lib/utils';
+import type { ReactElement } from 'react';
 
-const ICONS: Record<string, JSX.Element> = {
+const ICONS: Record<string, ReactElement> = {
   resume_uploaded: <FileUp size={16} />, job_applied: <Briefcase size={16} />, interview_completed: <Mic size={16} />,
 };
 
