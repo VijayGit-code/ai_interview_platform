@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 20% 10%;
+    --card: 0 0% 100%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 189 94% 43%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 240 20% 94%;
+    --muted-foreground: 240 8% 40%;
+    --border: 240 15% 88%;
+    --destructive: 0 80% 58%;
+    --success: 152 65% 40%;
+    --warning: 38 92% 50%;
+    --glass: 255 255 255;
+  }
+  .dark {
+    --background: 240 40% 6%;
+    --foreground: 240 20% 96%;
+    --card: 240 30% 10%;
+    --primary: 262 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 189 94% 50%;
+    --accent-foreground: 240 40% 6%;
+    --muted: 240 25% 14%;
+    --muted-foreground: 240 12% 66%;
+    --border: 240 20% 20%;
+    --destructive: 0 85% 65%;
+    --success: 152 65% 50%;
+    --warning: 38 95% 58%;
+    --glass: 255 255 255;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased min-h-screen; }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-lg border backdrop-blur-xl shadow-lg;
+    background: rgb(var(--glass) / 0.05);
+    border-color: rgb(var(--glass) / 0.12);
+  }
+  :root:not(.dark) .glass { background: rgb(255 255 255 / 0.7); border-color: rgb(0 0 0 / 0.07); box-shadow: 0 8px 30px rgb(80 60 160 / 0.08); }
+  .gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent; }
+  .gradient-bg {
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, hsl(var(--primary) / 0.25), transparent 60%),
+      radial-gradient(50rem 40rem at 100% 0%, hsl(var(--accent) / 0.18), transparent 55%),
+      hsl(var(--background));
+  }
+  .skeleton { @apply relative overflow-hidden rounded-md bg-muted; }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--glass) / 0.08), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }

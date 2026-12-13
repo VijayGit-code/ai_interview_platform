@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    env_file: ./server/.env
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/talentai}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost}
+    volumes: [uploads:/app/uploads]
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports: ["80:80"]
+    depends_on: [server]
+
+volumes:
+  mongo_data:
+  uploads:
