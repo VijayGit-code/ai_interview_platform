@@ -35,7 +35,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      # Docker image names must be lowercase, but GitHub repo names may not be.
+      - name: Compute lowercase image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@v6
-        with: { context: ./server, push: true, tags: "ghcr.io/${{ github.repository }}/server:latest" }
+        with: { context: ./server, push: true, tags: "${{ env.IMAGE }}/server:latest" }
       - uses: docker/build-push-action@v6
-        with: { context: ./client, push: true, tags: "ghcr.io/${{ github.repository }}/client:latest" }
+        with: { context: ./client, push: true, tags: "${{ env.IMAGE }}/client:latest" }
